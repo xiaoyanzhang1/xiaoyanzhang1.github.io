@@ -1,0 +1,21 @@
+---
+import type {Publication} from '../data/publications';
+const {p,compact=false}:{p:Publication;compact?:boolean}=Astro.props;
+const parts=p.authors.split(/(Xiaoyan Zhang\*?)/g);
+---
+<article class="publication" data-year={p.year} data-type={p.type} data-search={p.title.toLowerCase()+' '+p.authors.toLowerCase()+' '+p.venue.toLowerCase()}>
+  <div class="paper-meta">
+    <span class="venue">{p.venue}</span>
+    <span class="meta-year">{p.id==='one-a'?'':p.year}</span>
+    {p.status && <span class:list={['status',{'confirmed':p.id==='one-a'}]}>{p.status}</span>}
+    {p.award && <span class="award-label">{p.award}</span>}
+  </div>
+  <h3>{p.paper ? <a href={p.paper} target="_blank" rel="noreferrer">{p.title}</a>:p.title}</h3>
+  <div class="authors">{parts.map(part=>part.startsWith('Xiaoyan Zhang')?<strong>{part}</strong>:part)}</div>
+  {!compact && p.description && <p class="paper-description">{p.description}</p>}
+  {(p.paper||p.code||p.openreview) && <div class="paper-links">
+    {p.paper && <a href={p.paper} target="_blank" rel="noreferrer">Paper</a>}
+    {p.code && <a href={p.code} target="_blank" rel="noreferrer">Code</a>}
+    {p.openreview && <a href={p.openreview} target="_blank" rel="noreferrer">OpenReview</a>}
+  </div>}
+</article>

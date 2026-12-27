@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Publication from '../components/Publication.astro';
+import { publications } from '../data/publications';
+const selected=publications.filter(p=>p.selected);
+const news=[
+ ['Dec 2026','Our paper One Adapter for All was accepted to TMLR.'],
+ ['Dec 2026','Two papers were accepted to ICLR 2027.'],
+ ['Aug 2026','Started my M.S. in Electrical and Computer Engineering at the University of Michigan.'],
+ ['Apr 2026','DIME received the Best Paper Award at the 3rd CVPR MetaFood Workshop.'],
+ ['Feb 2026','SIGMA was accepted to CVPR 2026.']
+];
+const education=[
+ {school:'University of Michigan',degree:'M.S. in Electrical and Computer Engineering',date:'Aug 2026 – May 2028 (expected)',place:'Ann Arbor, MI',logo:'/assets/umich.png',detail:'Advisor: <a href="https://qingqu.engin.umich.edu/">Qing Qu</a>'},
+ {school:'Anhui University',degree:'B.E. in Artificial Intelligence',date:'Sep 2021 – Jun 2025',place:'Hefei, China',logo:'/assets/ahu.png',detail:'Rank: 1/251 · Bachelor’s thesis with honors'}
+];
+const experiences=[
+ {org:'DeepThink Lab, University of Michigan',role:'Research Assistant',date:'Jan 2026 – Present',detail:'Multi-agent systems and representation learning',advisor:'<a href="https://qingqu.engin.umich.edu/">Qing Qu</a>'},
+ {org:'Indiana University',role:'Research Intern',date:'Jun 2025 – Mar 2026',detail:'Step-imbalanced continual learning',advisor:'<a href="https://jiangpenghe.github.io/">Jiangpeng He</a>'},
+ {org:'Creately AI',role:'Research Intern',date:'Jul 2025 – Nov 2025',detail:'Multi-condition controllable image generation',advisor:'Yiren Song'},
+ {org:'VIPER Lab, Purdue University',role:'Research Intern',date:'Jun 2024 – Jan 2025',detail:'Continual learning, visual food analysis and 3D reconstruction',advisor:'<a href="https://engineering.purdue.edu/~zhu0/">Fengqing Zhu</a>'}
+];
+const awards=[
+ ['2026','Best Paper Award','CVPR 3rd MetaFood Workshop'],
+ ['2025','Outstanding Graduate of Anhui Province','Ministry of Education of Anhui Province'],
+ ['2024','National Scholarship (0.2%)','Ministry of Education of China'],
+ ['2024','Soong Ching Ling Future Grant (0.05%)','China Soong Ching Ling Foundation'],
+ ['2024','Outstanding Mention, Huashu Cup','International Mathematical Contest in Modeling'],
+ ['2022–24','Pacemaker to Merit Student & Merit Student','Anhui University'],
+ ['2023','Excellent Student Scholarship & Academic Science and Technology Scholarship','Anhui University']
+];
+---
+<Base home={true}>
+<main class="shell homepage">
+  <section id="about" class="hero">
+    <div class="hero-copy">
+      <div class="affiliation"><span class="affiliation-mark"></span> University of Michigan · Ann Arbor</div>
+      <h1 class="hero-name">Xiaoyan Zhang <span class="chinese-name" lang="zh-Hans">张筱妍</span></h1>
+      <p class="hero-role">M.S. student in Electrical &amp; Computer Engineering</p>
+      <p class="bio">I am a master's student at the <a href="https://umich.edu/">University of Michigan</a>, advised by <a href="https://qingqu.engin.umich.edu/">Prof. Qing Qu</a> in the DeepThink Lab. My research focuses on <strong>machine learning, representation learning, and generative AI</strong>, with a particular interest in multimodal intelligence. I received my B.E. in Artificial Intelligence from Anhui University.</p>
+      <div class="socials">
+        <a href="mailto:xyzaxis@umich.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+        <a href="https://scholar.google.com/citations?user=eKzyd0YAAAAJ" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 9 10-6 10 6-10 6L2 9Zm4 3v5c3 3 9 3 12 0v-5m4-3v8"/></svg>Scholar</a>
+        <a href="https://github.com/xiaoyanzhang1" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 19c-4 1-4-2-6-2m15 5v-4c0-1-.3-2-1-2.5 3-.3 6-1.4 6-6A4.7 4.7 0 0 0 21.7 6c.4-1 .3-2.4-.2-3.5 0 0-1.2 0-4 1.5a13.8 13.8 0 0 0-7.2 0c-2.8-1.5-4-1.5-4-1.5C5.8 3.6 5.7 5 6 6a4.7 4.7 0 0 0-1.3 3.5c0 4.6 3 5.7 6 6-.7.5-1 1.5-1 2.5v4" transform="translate(-1 -1) scale(.98)"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/xiaoyanzhang-468962323/" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.2M11 17v-7m0 3a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a>
+        <a href="/assets/CV_xiaoyan_zhang.pdf" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 16h8"/></svg>CV</a>
+      </div>
+    </div>
+    <figure class="portrait"><img src="/assets/profile.jpg" alt="Portrait of Xiaoyan Zhang" width="1205" height="1538"/></figure>
+  </section>
+  <section id="news" class="content-section news-section">
+    <div class="section-heading"><h2>News</h2></div>
+    <div class="news-list">{news.map(([date,item])=><div class="news-row"><time>{date}</time><p set:html={item}/></div>)}</div>
+  </section>
+  <section id="publications" class="content-section">
+    <div class="section-heading"><h2>Selected Publications</h2><a class="section-link" href="/publications/">View all publications</a></div>
+    <div class="publication-list">{selected.map(p=><Publication p={p}/>)}</div>
+  </section>
+  <section id="experience" class="content-section">
+    <div class="section-heading"><h2>Education &amp; Experience</h2></div>
+    <h3 class="subheading">Education</h3>
+    <div class="education-list">
+      {education.map(e=><article class="education-row"><div class="school-logo"><img src={e.logo} alt="" loading="lazy"/></div><div class="experience-main"><h3>{e.school}</h3><p>{e.degree}</p><p class="muted" set:html={e.detail}/></div><div class="experience-date">{e.date}<small>{e.place}</small></div></article>)}
+    </div>
+    <h3 class="subheading research-subheading">Research &amp; Work Experience</h3>
+    <div class="experience-list">
+     {experiences.map(e=><article class="experience-row"><div class="experience-main"><h3>{e.org}</h3><p>{e.role}{e.advisor&&<span class="muted"> · Advised by <span set:html={e.advisor}/></span>}</p><p class="muted">{e.detail}</p></div><time class="experience-date">{e.date}</time></article>)}
+    </div>
+  </section>
+  <section id="teaching" class="content-section">
+    <div class="section-heading"><h2>Teaching</h2></div>
+    <div class="compact-row"><div><strong>ZJ52014 · Introduction to Artificial Intelligence</strong><p>Teaching Assistant · Anhui University</p></div><time>Fall 2024</time></div>
+    <div class="compact-row"><div><strong>ZX52340 · Java Technology and Its Application (Practice)</strong><p>Teaching Assistant · Anhui University</p></div><time>Fall 2024</time></div>
+  </section>
+  <section id="awards" class="content-section final-section">
+    <div class="section-heading"><h2>Honors &amp; Awards</h2></div>
+    <div class="awards-list">{awards.map(([date,title,org])=><div class="award-row"><time>{date}</time><div><strong>{title}</strong><p>{org}</p></div></div>)}</div>
+  </section>
+</main>
+</Base>
